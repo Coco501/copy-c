@@ -38,13 +38,16 @@ int main(int argc, char *argv[]) {
 
         struct stat st;
         if (argc > 3 && stat(target, &st) == -1 ) {
-            fprintf(stderr, "cp: stat failed for %s\n", target);
+            fprintf(stderr, "cp: target '%s' is not a directory\n", target);
             return 1;
         }
 
         // Change target to dir/dest if last arg was a directory
         if (S_ISDIR(st.st_mode)) {
-            snprintf(target, sizeof(target), "%s%s", argv[argc - 1], argv[i]);
+            snprintf(target, sizeof(target), "%s/%s", argv[argc - 1], argv[i]);
+        } else if (argc > 3) {
+            // Case where we have more than 2 args but the last one is not a dir, should throw error
+            fprintf(stderr, "cp: %s is not a directory\n", target);
         }
 
         int source_fd = open(argv[i], 0, O_RDONLY); 
