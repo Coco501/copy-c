@@ -37,14 +37,14 @@ int main(int argc, char *argv[]) {
         snprintf(target, sizeof(target), "%s", argv[argc - 1]);
 
         struct stat st;
-        if (argc != 3 || stat(target, &st) == -1 ) {
+        if (argc > 3 && stat(target, &st) == -1 ) {
             fprintf(stderr, "cp: stat failed for %s\n", target);
             return 1;
         }
 
         // Change target to dir/dest if last arg was a directory
         if (S_ISDIR(st.st_mode)) {
-            snprintf(target, sizeof(target), "%s/%s", argv[argc - 1], argv[i]);
+            snprintf(target, sizeof(target), "%s%s", argv[argc - 1], argv[i]);
         }
 
         int source_fd = open(argv[i], 0, O_RDONLY); 
